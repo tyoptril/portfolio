@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azka | Game Developer Portfolio</title>
+  <script>
+    const loadingGateKey = "portfolioLoadingPassed";
+    if (sessionStorage.getItem(loadingGateKey) !== "true") {
+      window.location.replace("Loading.html?redirect=Portfolio.html");
+    } else {
+      sessionStorage.removeItem(loadingGateKey);
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ["Poppins", "ui-sans-serif", "system-ui"]
+          },
+          colors: {
+            page: "#04070d",
+            panel: "#081225",
+            aqua: "#11e8d5",
+            mint: "#15baa8",
+            soft: "#9ca7bd"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(17, 232, 213, 0); }
+      50% { box-shadow: 0 0 28px rgba(17, 232, 213, 0.25); }
+    }
+
+    .hero-enter {
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    .hero-enter.delay-1 { animation-delay: 0.15s; }
+    .hero-enter.delay-2 { animation-delay: 0.3s; }
+    .hero-enter.delay-3 { animation-delay: 0.45s; }
+
+    .float-soft {
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    .glow-hover:hover {
+      animation: pulseGlow 1.2s ease-in-out infinite;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-page text-white font-poppins">
+  <div class="relative min-h-screen overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 opacity-20 [background:repeating-linear-gradient(0deg,rgba(255,255,255,0.05),rgba(255,255,255,0.05)_1px,transparent_1px,transparent_4px)]"></div>
+    <div class="pointer-events-none absolute -left-28 top-24 h-72 w-72 rounded-full bg-aqua/10 blur-3xl float-soft"></div>
+    <div class="pointer-events-none absolute right-0 top-[40%] h-80 w-80 rounded-full bg-[#2d5cff]/10 blur-3xl float-soft" style="animation-delay: 1s;"></div>
+    <div class="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <header class="fixed inset-x-0 top-0 z-50 backdrop-blur bg-page/85 border-b border-white/10">
+          <div class="relative mx-auto flex h-20 max-w-[1280px] items-center px-4 sm:px-6 lg:px-8">
+            <img src="image/Group 57.png" alt="Azka logo" class="h-10 w-auto sm:h-12" />
+            <nav class="ml-3 flex flex-1 items-center justify-end gap-3 overflow-x-auto whitespace-nowrap text-xs text-white/90 sm:gap-5 sm:text-sm md:absolute md:left-1/2 md:ml-0 md:flex-none md:-translate-x-1/2 md:justify-center md:gap-8 md:text-base">
+              <a href="#home" data-scroll="top" class="relative hover:text-aqua after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-aqua after:transition-all hover:after:w-full">Home</a>
+              <a href="#about" data-scroll-target="#about" class="relative hover:text-aqua after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-aqua after:transition-all hover:after:w-full">About</a>
+              <a href="#skills" data-scroll-target="#skills" class="relative hover:text-aqua after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-aqua after:transition-all hover:after:w-full">Skills</a>
+              <a href="#projects" data-scroll-target="#projects" class="relative hover:text-aqua after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-aqua after:transition-all hover:after:w-full">Projects</a>
+              <a href="#contact" class="relative hover:text-aqua after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-aqua after:transition-all hover:after:w-full">Contact</a>
+            </nav>
+          </div>
+        </header>
+
+      <main class="pt-24">
+        <section id="home" class="min-h-[90vh] py-8 flex flex-col justify-center">
+          <div class="relative overflow-hidden rounded-[2.5rem] lg:rounded-[5rem] bg-panel border border-white/5 px-6 py-8 sm:px-10 md:px-14 lg:px-16 lg:py-14" data-reveal>
+            <img src="image/Group 56.png" alt="abstract logo" class="pointer-events-none absolute right-[-80px] top-10 hidden md:block h-[80%] w-auto opacity-70 float-soft" />
+            <p class="relative z-10 text-aqua text-sm sm:text-lg hero-enter">I do not only play games, I build them</p>
+            <h1 class="relative z-10 mt-5 text-5xl sm:text-6xl lg:text-8xl font-semibold leading-[0.95] hero-enter delay-1">
+              Game<br />Developer
+            </h1>
+            <p class="relative z-10 mt-6 max-w-3xl text-white/85 text-base sm:text-lg leading-relaxed hero-enter delay-2">
+              I design interactive worlds, create satisfying gameplay loops, and turn ideas into playable experiences.
+              My focus is combining game feel, clear UI, and performance to make games that players actually remember.
+            </p>
+            <div class="relative z-10 mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 hero-enter delay-3">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4 transition duration-300 hover:-translate-y-1 glow-hover">
+                <p class="text-white/70 text-sm">Games Built</p>
+                <p class="text-aqua text-3xl font-semibold">7+</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4 transition duration-300 hover:-translate-y-1 glow-hover">
+                <p class="text-white/70 text-sm">Game UI Design</p>
+                <p class="text-aqua text-3xl font-semibold">10+</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4 transition duration-300 hover:-translate-y-1 glow-hover">
+                <p class="text-white/70 text-sm">Achievements</p>
+                <p class="text-aqua text-3xl font-semibold">3</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="min-h-[80vh] py-16 flex items-center" data-reveal>
+          <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center w-full">
+            <div>
+              <h2 class="text-4xl sm:text-5xl font-semibold">About Me</h2>
+              <p class="mt-6 text-white/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+                My Name is Azka Azizan, you could call me Azka, I was born in Indonesia, in Bekasi, The Reason why i want to be a game developer, is because when i was young, i got amazed by how cool the game is, and i got inspired when i see a person creating a game their own game, that make me not only liking a game, but wishing to create one for self achievement, because what I think of game is a world filled with people imagination
+              </p>
+              <p class="mt-4 text-white/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+                A little known fact that I always wanting to create game at age of 10, don’t get me wrong, i create a simple game in scratch and even try to code my self to make a snake game using python, and now, i want to step it up, creating from pixel, 2d, and even 3 dimensional game with my idea and my imagination
+              </p>
+            </div>
+            <div class="justify-self-center w-full max-w-[340px] rounded-[2.5rem] bg-panel border border-white/10 p-6 transition duration-300 hover:-translate-y-1">
+              <img src="image/WhatsApp Image 2025-09-24 at 14.37.06_fc9becbd 1.png" alt="Azka portrait" class="mx-auto h-48 w-48 rounded-full object-cover border-4 border-aqua/40 float-soft" />
+              <div class="mt-5 rounded-2xl bg-white/5 p-4">
+                <p class="text-sm text-white/70">Current Focus</p>
+                <p class="text-aqua text-lg font-medium mt-1">Game design, UI polish, designing skill</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" class="min-h-[80vh] py-16" data-reveal>
+          <h2 class="text-center text-4xl sm:text-5xl font-semibold">Skills</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-center text-white/75">
+            My skill of using tools and engines that I use to develop gameplay, and design interfaces.
+          </p>
+          <div class="mt-10 grid gap-6 md:grid-cols-2">
+            <div class="rounded-3xl border border-white/10 bg-panel/80 p-6">
+              <h3 class="text-2xl font-medium">Core Stack</h3>
+              <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <img src="image/HTML5_logo_and_wordmark.svg 1.png" alt="HTML" class="mx-auto h-10 w-auto" />
+                  <p class="mt-2 text-sm">HTML</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <img src="image/CSS3_logo_and_wordmark.svg 1.png" alt="CSS" class="mx-auto h-10 w-auto" />
+                  <p class="mt-2 text-sm">CSS</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <img src="image/Python-logo-notext.svg 1.png" alt="Python" class="mx-auto h-10 w-auto" />
+                  <p class="mt-2 text-sm">Python</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-panel/80 p-6">
+              <h3 class="text-2xl font-medium">Creative Tools</h3>
+              <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <img src="image/aW55dX 1.png" alt="Godot" class="mx-auto h-10 w-auto" />
+                  <p class="mt-2 text-sm">Godot</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <img src="image/image 7.png" alt="Blender" class="mx-auto h-10 w-auto object-contain" />
+                  <p class="mt-2 text-sm">Blendersti</p>
+                </div>
+                <div class="rounded-2xl bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-1 hover:bg-white/10">
+                  <img src="image/image 8.png" alt="Unity" class="mx-auto h-10 w-auto object-contain" />
+                  <p class="mt-2 text-sm">Unity</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="min-h-[85vh] py-16" data-reveal>
+          <h2 class="text-center text-4xl sm:text-5xl font-semibold">Projects</h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <article class="rounded-3xl overflow-hidden border border-white/10 bg-panel/80 transition duration-300 hover:-translate-y-1 hover:border-aqua/40">
+              <img src="image/Screenshot 2026-02-09 113153 1.png" alt="Project one" class="h-48 w-full object-cover transition duration-500 hover:scale-105" />
+              <div class="p-5">
+                <h3 class="text-xl font-medium">Game Portal UI</h3>
+                <p class="mt-2 text-white/75 text-sm">A game browsing interface with focus on discoverability and clean navigation.</p>
+              </div>
+            </article>
+            <article class="rounded-3xl overflow-hidden border border-white/10 bg-panel/80 transition duration-300 hover:-translate-y-1 hover:border-aqua/40">
+              <img src="image/Screenshot 2025-10-04 221238 1.png" alt="Project two" class="h-48 w-full object-cover transition duration-500 hover:scale-105" />
+              <div class="p-5">
+                <h3 class="text-xl font-medium">Landing Page Design</h3>
+                <p class="mt-2 text-white/75 text-sm">A product-style website with stronger hierarchy, visuals, and conversion sections.</p>
+              </div>
+            </article>
+            <article class="rounded-3xl overflow-hidden border border-white/10 bg-panel/80 transition duration-300 hover:-translate-y-1 hover:border-aqua/40">
+              <img src="image/Screenshot 2025-12-04 140824 1.png" alt="Project three" class="h-48 w-full object-cover transition duration-500 hover:scale-105" />
+              <div class="p-5">
+                <h3 class="text-xl font-medium">Portfolio Experiments</h3>
+                <p class="mt-2 text-white/75 text-sm">A set of experiments for UI composition, interaction feedback, and brand identity.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="contact" class="mt-16 border-t border-white/10 bg-[#0b1a31]">
+      <div class="mx-auto grid max-w-[1280px] gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h3 class="text-lg font-medium">My Contact</h3>
+          <p class="mt-3 text-white/80">Phone: 0896-3016-1272</p>
+          <p class="text-white/80">Email: azamka247@development.com</p>
+          <p class="text-white/80">Location: Bekasi Timur, Indonesia</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium">What is it about?</h3>
+          <p class="mt-3 text-white/80 max-w-md">
+            A personal game developer portfolio to share projects, skills, and progress while learning and building.
+          </p>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-4 text-center text-sm text-white/60">
+        Portfolio 2026 | Built by Azka
+      </div>
+    </footer>
+  </div>
+  <script>
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    const homeLink = document.querySelector('a[data-scroll="top"]');
+    if (homeLink) {
+      homeLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const navOffset = 96;
+    const navLinks = document.querySelectorAll("a[data-scroll-target]");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const targetSelector = link.getAttribute("data-scroll-target");
+        const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
+        if (!targetEl) return;
+        event.preventDefault();
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navOffset;
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>
